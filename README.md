@@ -1,70 +1,52 @@
-# Getting Started with Create React App
+# Cerebro 2.0
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+El teu segon cervell: captura, organitza (mètode PARA) i executa. Reescriptura completa de la v1 (Create React App), mantenint **les mateixes taules de Supabase**, així que totes les dades antigues segueixen funcionant.
 
-## Available Scripts
+## Què hi ha de nou
 
-In the project directory, you can run:
+- **Hoy** com a pantalla principal: tasques atrasades, d'avui i dels propers 7 dies, agenda del dia i projectes en marxa amb progrés.
+- **Captura ràpida global** (`N` o botó `+`) amb llenguatge natural:
+  `Llamar al casero mañana !alta +mudanza #piso` → tasca per demà, prioritat alta, al projecte Mudanza.
+  Entén `hoy`, `mañana`, `pasado mañana`, dies de la setmana, `en 3 días`, `25/12`, `!alta`/`!baja`, `+projecte`, `#etiqueta`.
+- **Paleta de comandes** (`⌘K` / `Ctrl+K`): cerca a tasques, notes, projectes i àrees, i navegació.
+- **Inbox per teclat**: `↑/↓` per moure't, `T` tasca, `O` nota, `E` arxivar, `X` eliminar.
+- **Calendari** setmanal (vista de dia al mòbil): arrossega blocs per moure'ls, estira'ls per canviar la durada, i arrossega tasques "sense planificar" al calendari per reservar-hi temps.
+- **Notes en Markdown** amb checklists, enllaços i vista prèvia.
+- **Desfer** després d'eliminar (adéu als modals de confirmació).
+- **Tema clar/fosc** (segueix el del sistema), disseny responsive i instal·lable com a app (PWA).
+- **Mode local** sense compte: les dades es guarden al navegador (ve amb un exemple per provar-ho).
+- URLs reals per a cada secció i projecte (`/proyectos/:id`), botó enrere del navegador inclòs.
+- Dates en hora local (la v1 feia servir UTC i a la nit mostrava el dia equivocat).
 
-### `npm start`
+## Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Vite · React 19 · TypeScript · Tailwind CSS 4 · React Router · Zustand · Supabase
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Totes les dades es carreguen un cop en un store central amb actualitzacions optimistes (la v1 tornava a demanar-ho tot a cada pàgina).
 
-### `npm test`
+## Desenvolupament
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm run dev
+```
 
-### `npm run build`
+Per defecte es connecta al projecte de Supabase de la v1. Per fer servir un altre projecte, copia `.env.example` a `.env` i omple `VITE_SUPABASE_URL` i `VITE_SUPABASE_ANON_KEY`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run build   # comprova tipus i genera dist/
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Taules de Supabase
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+`inbox`, `areas`, `proyectos`, `tareas`, `notas`, `bloques` (cap canvi d'esquema respecte la v1). Cada fila té `user_id`; cal tenir Row Level Security activat perquè cada usuari només vegi les seves dades.
 
-### `npm run eject`
+## Estructura
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+  lib/         tipus, backend (Supabase / local), dates, parser de llenguatge natural, markdown
+  store/       store central (Zustand) i hooks
+  components/  layout, captura ràpida, paleta, editors (tasca, nota, bloc, àrea, projecte), UI
+  pages/       Hoy, Inbox, Tareas, Proyectos, Proyecto, Notas, Calendario
+```
