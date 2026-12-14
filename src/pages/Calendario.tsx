@@ -129,9 +129,9 @@ export default function Calendario() {
         title={monthYear(first)}
         actions={
           <>
-            <button className="btn-outline px-3" onClick={() => setAnchor(today())}>Hoy</button>
+            <button className="btn-outline px-3" onClick={() => setAnchor(today())}>Avui</button>
             <button className="btn-ghost p-2" aria-label="Anterior" onClick={() => setAnchor(addDays(anchor, -step))}><ChevronLeft size={16} /></button>
-            <button className="btn-ghost p-2" aria-label="Siguiente" onClick={() => setAnchor(addDays(anchor, step))}><ChevronRight size={16} /></button>
+            <button className="btn-ghost p-2" aria-label="Següent" onClick={() => setAnchor(addDays(anchor, step))}><ChevronRight size={16} /></button>
           </>
         }
       />
@@ -235,13 +235,13 @@ export default function Calendario() {
 
         {/* Unscheduled tasks (desktop) */}
         <aside className="hidden w-60 shrink-0 flex-col lg:flex">
-          <h2 className="mb-1 px-1 text-xs font-semibold tracking-wide text-muted uppercase">Sin planificar</h2>
-          <p className="mb-2 px-1 text-[11px] text-faint">Arrastra una tarea al calendario para reservarle tiempo.</p>
+          <h2 className="mb-1 px-1 text-xs font-semibold tracking-wide text-muted uppercase">Sense planificar</h2>
+          <p className="mb-2 px-1 text-[11px] text-faint">Arrossega una tasca al calendari per reservar-hi temps.</p>
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto">
             {unscheduled.map((t) => (
               <DraggableTask key={t.id} t={t} />
             ))}
-            {unscheduled.length === 0 && <p className="px-1 text-xs text-muted">Todo planificado 👌</p>}
+            {unscheduled.length === 0 && <p className="px-1 text-xs text-muted">Tot planificat 👌</p>}
           </div>
         </aside>
       </div>

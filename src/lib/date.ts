@@ -26,14 +26,14 @@ export const startOfWeek = (s: string) => {
 export const diffDays = (a: string, b: string) =>
   Math.round((parseISO(a).getTime() - parseISO(b).getTime()) / 86_400_000)
 
-const fmt = (s: string, o: Intl.DateTimeFormatOptions) => parseISO(s).toLocaleDateString('es-ES', o)
+const fmt = (s: string, o: Intl.DateTimeFormatOptions) => parseISO(s).toLocaleDateString('ca-ES', o)
 
-/** "Hoy", "Mañana", "Ayer", "lun 16", "3 ene" */
+/** "Avui", "Demà", "Ahir", "dl. 16", "3 de gen." */
 export function relativeLabel(s: string) {
   const d = diffDays(s, today())
-  if (d === 0) return 'Hoy'
-  if (d === 1) return 'Mañana'
-  if (d === -1) return 'Ayer'
+  if (d === 0) return 'Avui'
+  if (d === 1) return 'Demà'
+  if (d === -1) return 'Ahir'
   if (d > 1 && d < 7) return fmt(s, { weekday: 'short', day: 'numeric' })
   return fmt(s, { day: 'numeric', month: 'short' })
 }
@@ -60,8 +60,8 @@ export const fromMinutes = (m: number) => {
 
 export function greeting() {
   const h = new Date().getHours()
-  if (h < 6) return 'Buenas noches'
-  if (h < 14) return 'Buenos días'
-  if (h < 21) return 'Buenas tardes'
-  return 'Buenas noches'
+  if (h < 6) return 'Bona nit'
+  if (h < 14) return 'Bon dia'
+  if (h < 21) return 'Bona tarda'
+  return 'Bona nit'
 }

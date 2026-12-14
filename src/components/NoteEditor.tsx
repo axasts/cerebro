@@ -54,7 +54,7 @@ export function NoteEditor({
       wide
       title={
         <div className="flex items-center gap-3">
-          {nota ? 'Nota' : 'Nueva nota'}
+          {nota ? 'Nota' : 'Nova nota'}
           <Segmented
             value={mode}
             onChange={setMode}
@@ -79,13 +79,13 @@ export function NoteEditor({
               <Trash2 size={15} />
             </button>
           )}
-          <span className="hidden text-[11px] text-faint sm:inline">Markdown soportado · ⌘↵ para guardar</span>
+          <span className="hidden text-[11px] text-faint sm:inline">Admet Markdown · ⌘↵ per desar</span>
           <div className="flex-1" />
           <button className="btn-ghost" onClick={onClose}>
-            Cancelar
+            Cancel·la
           </button>
           <button className="btn-primary" onClick={save} disabled={!titulo.trim()}>
-            Guardar
+            Desa
           </button>
         </>
       }
@@ -93,14 +93,14 @@ export function NoteEditor({
       <div onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && void save()}>
         <input
           className="w-full bg-transparent py-1 text-xl font-semibold outline-none placeholder:text-faint"
-          placeholder="Título"
+          placeholder="Títol"
           value={titulo}
           onChange={(e) => setTitulo(e.target.value)}
         />
         {mode === 'edit' ? (
           <textarea
             className="input mt-2 min-h-64 resize-y font-[inherit] leading-relaxed"
-            placeholder={'Escribe libremente…\n\n- listas\n- [ ] checklists\n**negrita**, [enlaces](https://…)'}
+            placeholder={'Escriu lliurement…\n\n- llistes\n- [ ] checklists\n**negreta**, [enllaços](https://…)'}
             value={contenido}
             onChange={(e) => setContenido(e.target.value)}
           />
@@ -108,14 +108,14 @@ export function NoteEditor({
           <div
             className="prose-note mt-2 min-h-32 cursor-text rounded-lg"
             onDoubleClick={() => setMode('edit')}
-            dangerouslySetInnerHTML={{ __html: contenido ? renderMarkdown(contenido) : '<p class="text-faint">Sin contenido</p>' }}
+            dangerouslySetInnerHTML={{ __html: contenido ? renderMarkdown(contenido) : '<p class="text-faint">Sense contingut</p>' }}
           />
         )}
         <div className="grid gap-x-3 sm:grid-cols-2">
-          <Field label="Etiquetas (separadas por coma)">
-            <input className="input" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="ideas, lectura" />
+          <Field label="Etiquetes (separades per comes)">
+            <input className="input" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="idees, lectura" />
           </Field>
-          <Field label="Enlace">
+          <Field label="Enllaç">
             <div className="flex gap-1">
               <input className="input" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" />
               {url && (
@@ -125,10 +125,10 @@ export function NoteEditor({
               )}
             </div>
           </Field>
-          <Field label="Área">
+          <Field label="Àrea">
             <AreaSelect value={area} onChange={setArea} />
           </Field>
-          <Field label="Proyecto">
+          <Field label="Projecte">
             <ProjectSelect value={proyecto} onChange={setProyecto} />
           </Field>
         </div>

@@ -108,8 +108,8 @@ export const useStore = create<State>((set, get) => {
       replace(table, get()[table].filter((r) => r.id !== id) as never)
       try {
         await backend.remove(table, id)
-        get().toast(label ? `«${label}» eliminado` : 'Eliminado', {
-          label: 'Deshacer',
+        get().toast(label ? `«${label}» eliminat` : 'Eliminat', {
+          label: 'Desfés',
           run: () => {
             const { user_id: _u, ...rest } = row as Tables[typeof table]
             void get().insert(table, rest as never)

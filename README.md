@@ -4,18 +4,19 @@ El teu segon cervell: captura, organitza (mètode PARA) i executa. Reescriptura 
 
 ## Què hi ha de nou
 
-- **Hoy** com a pantalla principal: tasques atrasades, d'avui i dels propers 7 dies, agenda del dia i projectes en marxa amb progrés.
+- **Interfície en català.**
+- **Avui** com a pantalla principal: tasques atrasades, d'avui i dels propers 7 dies, agenda del dia i projectes en marxa amb progrés.
 - **Captura ràpida global** (`N` o botó `+`) amb llenguatge natural:
-  `Llamar al casero mañana !alta +mudanza #piso` → tasca per demà, prioritat alta, al projecte Mudanza.
-  Entén `hoy`, `mañana`, `pasado mañana`, dies de la setmana, `en 3 días`, `25/12`, `!alta`/`!baja`, `+projecte`, `#etiqueta`.
-- **Paleta de comandes** (`⌘K` / `Ctrl+K`): cerca a tasques, notes, projectes i àrees, i navegació.
+  `Trucar al propietari demà !alta +mudança #pis` → tasca per demà, prioritat alta, al projecte Mudança.
+  Entén `avui`, `demà`, `demà passat`, dies de la setmana (`divendres`), `d'aquí a 3 dies`, `25/12`, `!alta`/`!baixa`, `+projecte`, `#etiqueta` (també les paraules en castellà).
+- **Paleta d'ordres** (`⌘K` / `Ctrl+K`): cerca a tasques, notes, projectes i àrees, i navegació. Dreceres `G` + `A/I/T/P/N/C` per anar a cada secció.
 - **Inbox per teclat**: `↑/↓` per moure't, `T` tasca, `O` nota, `E` arxivar, `X` eliminar.
 - **Calendari** setmanal (vista de dia al mòbil): arrossega blocs per moure'ls, estira'ls per canviar la durada, i arrossega tasques "sense planificar" al calendari per reservar-hi temps.
 - **Notes en Markdown** amb checklists, enllaços i vista prèvia.
 - **Desfer** després d'eliminar (adéu als modals de confirmació).
 - **Tema clar/fosc** (segueix el del sistema), disseny responsive i instal·lable com a app (PWA).
 - **Mode local** sense compte: les dades es guarden al navegador (ve amb un exemple per provar-ho).
-- URLs reals per a cada secció i projecte (`/proyectos/:id`), botó enrere del navegador inclòs.
+- URLs reals per a cada secció i projecte (`/projectes/:id`), botó enrere del navegador inclòs.
 - Dates en hora local (la v1 feia servir UTC i a la nit mostrava el dia equivocat).
 
 ## Stack
@@ -48,5 +49,5 @@ src/
   lib/         tipus, backend (Supabase / local), dates, parser de llenguatge natural, markdown
   store/       store central (Zustand) i hooks
   components/  layout, captura ràpida, paleta, editors (tasca, nota, bloc, àrea, projecte), UI
-  pages/       Hoy, Inbox, Tareas, Proyectos, Proyecto, Notas, Calendario
+  pages/       Avui, Inbox, Tasques, Projectes, Projecte, Notes, Calendari
 ```

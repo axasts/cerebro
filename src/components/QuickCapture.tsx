@@ -4,7 +4,7 @@ import { useStore } from '../store/store'
 import { useActiveProjects } from '../store/hooks'
 import { parseCapture } from '../lib/parse'
 import { relativeLabel } from '../lib/date'
-import { Modal, Segmented, cx } from './ui'
+import { Modal, Segmented, cx, prioLabel } from './ui'
 
 type Mode = 'inbox' | 'tarea' | 'nota'
 
@@ -25,7 +25,7 @@ export function QuickCapture() {
     close()
     if (effective === 'inbox') {
       await insert('inbox', { contenido: text.trim(), descripcion: detail.trim() || null, procesado: false })
-      toast('Guardado en el inbox')
+      toast('Desat a l’inbox')
     } else if (effective === 'tarea') {
       await insert('tareas', {
         titulo: parsed.titulo || text.trim(),
@@ -35,7 +35,7 @@ export function QuickCapture() {
         proyecto_id: parsed.proyecto?.id ?? null,
         completada: false,
       })
-      toast('Tarea creada')
+      toast('Tasca creada')
     } else {
       await insert('notas', {
         titulo: parsed.titulo || text.trim(),
@@ -70,24 +70,24 @@ export function QuickCapture() {
             onChange={setMode}
             options={[
               { value: 'inbox', label: <span className="flex items-center gap-1"><Inbox size={12} /> Inbox</span> },
-              { value: 'tarea', label: <span className="flex items-center gap-1"><CheckSquare size={12} /> Tarea</span> },
+              { value: 'tarea', label: <span className="flex items-center gap-1"><CheckSquare size={12} /> Tasca</span> },
               { value: 'nota', label: <span className="flex items-center gap-1"><StickyNote size={12} /> Nota</span> },
             ]}
           />
           <span className="hidden text-[11px] text-faint sm:inline">
-            <span className="kbd">Tab</span> cambia tipo
+            <span className="kbd">Tab</span> canvia el tipus
           </span>
         </div>
         <input
           className="w-full bg-transparent py-1 text-lg outline-none placeholder:text-faint"
-          placeholder="¿Qué tienes en la cabeza?"
+          placeholder="Què et ronda pel cap?"
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
         <textarea
           className="mt-1 w-full resize-none bg-transparent text-sm text-muted outline-none placeholder:text-faint"
           rows={2}
-          placeholder="Detalles (opcional)"
+          placeholder="Detalls (opcional)"
           value={detail}
           onChange={(e) => setDetail(e.target.value)}
         />
@@ -101,7 +101,7 @@ export function QuickCapture() {
               )}
               {parsed.prioridad && (
                 <span className={cx('chip', parsed.prioridad === 'alta' ? 'bg-danger/12 text-danger' : 'bg-surface-2 text-muted')}>
-                  <Flag size={11} /> {parsed.prioridad}
+                  <Flag size={11} /> {prioLabel(parsed.prioridad)}
                 </span>
               )}
               {parsed.proyecto && (
@@ -117,16 +117,16 @@ export function QuickCapture() {
             </>
           ) : (
             <span className="text-[11px] text-faint">
-              Prueba: <i>mañana</i>, <i>viernes</i>, <i>25/12</i>, <i>!alta</i>, <i>+proyecto</i>, <i>#etiqueta</i>
+              Prova: <i>demà</i>, <i>divendres</i>, <i>25/12</i>, <i>!alta</i>, <i>+projecte</i>, <i>#etiqueta</i>
             </span>
           )}
         </div>
         <div className="mt-4 flex items-center justify-end gap-2">
           <button type="button" className="btn-ghost" onClick={close}>
-            Cancelar
+            Cancel·la
           </button>
           <button type="submit" className="btn-primary" disabled={!text.trim()}>
-            Guardar <span className="kbd border-white/20 bg-white/15 text-current">↵</span>
+            Desa <span className="kbd border-white/20 bg-white/15 text-current">↵</span>
           </button>
         </div>
       </form>

@@ -65,7 +65,7 @@ export function TaskEditor({
 
   return (
     <Modal
-      title={tarea ? 'Editar tarea' : 'Nueva tarea'}
+      title={tarea ? 'Edita la tasca' : 'Nova tasca'}
       onClose={onClose}
       footer={
         <>
@@ -80,17 +80,17 @@ export function TaskEditor({
               >
                 <Trash2 size={15} />
               </button>
-              <button className="btn-ghost" onClick={() => setScheduling(true)} title="Reservar tiempo en el calendario">
-                <CalendarClock size={15} /> Planificar
+              <button className="btn-ghost" onClick={() => setScheduling(true)} title="Reserva temps al calendari">
+                <CalendarClock size={15} /> Planifica
               </button>
             </>
           )}
           <div className="flex-1" />
           <button className="btn-ghost" onClick={onClose}>
-            Cancelar
+            Cancel·la
           </button>
           <button className="btn-primary" onClick={save} disabled={!titulo.trim()}>
-            Guardar
+            Desa
           </button>
         </>
       }
@@ -103,34 +103,34 @@ export function TaskEditor({
       >
         <input
           className="w-full bg-transparent py-1 text-lg font-medium outline-none placeholder:text-faint"
-          placeholder="¿Qué hay que hacer?"
+          placeholder="Què s’ha de fer?"
           value={titulo}
           onChange={(e) => setTitulo(e.target.value)}
         />
         <textarea
           className="input mt-2 min-h-20 resize-y"
-          placeholder="Notas, enlaces, contexto…"
+          placeholder="Notes, enllaços, context…"
           value={descripcion}
           onChange={(e) => setDescripcion(e.target.value)}
         />
-        <Field label="Prioridad">
+        <Field label="Prioritat">
           <Segmented
             value={prioridad}
             onChange={setPrioridad}
             options={[
-              { value: 'baja', label: 'Baja' },
+              { value: 'baja', label: 'Baixa' },
               { value: 'normal', label: 'Normal' },
               { value: 'alta', label: 'Alta' },
             ]}
           />
         </Field>
-        <Field label="Fecha límite">
+        <Field label="Data límit">
           <div className="flex flex-wrap items-center gap-2">
             <input type="date" className="input w-auto" value={fecha} onChange={(e) => setFecha(e.target.value)} />
             {[
-              ['Hoy', today()],
-              ['Mañana', addDays(today(), 1)],
-              ['+1 sem', addDays(today(), 7)],
+              ['Avui', today()],
+              ['Demà', addDays(today(), 1)],
+              ['+1 set.', addDays(today(), 7)],
             ].map(([l, v]) => (
               <button key={l} type="button" className="btn-outline px-2 py-1 text-xs" onClick={() => setFecha(v)}>
                 {l}
@@ -138,12 +138,12 @@ export function TaskEditor({
             ))}
             {fecha && (
               <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => setFecha('')}>
-                Quitar
+                Treu
               </button>
             )}
           </div>
         </Field>
-        <Field label="Proyecto">
+        <Field label="Projecte">
           <ProjectSelect value={proyecto} onChange={setProyecto} />
         </Field>
         <button type="submit" hidden />

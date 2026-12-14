@@ -32,15 +32,15 @@ export default function Proyectos() {
   return (
     <div>
       <PageHeader
-        title="Proyectos"
-        subtitle={`${activos.length} activos en ${areas.length} áreas`}
+        title="Projectes"
+        subtitle={`${activos.length} actius en ${areas.length} àrees`}
         actions={
           <>
             <button className="btn-outline" onClick={() => setEditArea('new')}>
-              <Plus size={15} /> Área
+              <Plus size={15} /> Àrea
             </button>
             <button className="btn-primary" onClick={() => setNewProject('')}>
-              <Plus size={15} /> Proyecto
+              <Plus size={15} /> Projecte
             </button>
           </>
         }
@@ -50,8 +50,8 @@ export default function Proyectos() {
         <div className="card">
           <Empty
             icon={<Layers size={20} />}
-            title="Empieza creando un área"
-            hint="Las áreas son tus responsabilidades (Trabajo, Salud, Casa). Dentro, los proyectos con un objetivo concreto."
+            title="Comença creant una àrea"
+            hint="Les àrees són les teves responsabilitats (Feina, Salut, Casa). A dins, els projectes amb un objectiu concret."
           />
         </div>
       )}
@@ -64,16 +64,16 @@ export default function Proyectos() {
         >
           <div className="group mb-3 flex items-center gap-2">
             <span className="text-lg">{area?.icono ?? '🗂️'}</span>
-            <h2 className="font-semibold">{area?.nombre ?? 'Sin área'}</h2>
+            <h2 className="font-semibold">{area?.nombre ?? 'Sense àrea'}</h2>
             {area && (
-              <button className="btn-ghost p-1 opacity-0 group-hover:opacity-100" onClick={() => setEditArea(area)} aria-label="Editar área">
+              <button className="btn-ghost p-1 opacity-0 group-hover:opacity-100" onClick={() => setEditArea(area)} aria-label="Edita l’àrea">
                 <Pencil size={13} />
               </button>
             )}
             <div className="flex-1" />
             {area && (
               <button className="btn-ghost px-2 py-1 text-xs" onClick={() => setNewProject(area.id)}>
-                <Plus size={13} /> Proyecto
+                <Plus size={13} /> Projecte
               </button>
             )}
           </div>
@@ -82,7 +82,7 @@ export default function Proyectos() {
               className="w-full cursor-pointer rounded-2xl border border-dashed border-line px-4 py-6 text-sm text-muted transition hover:border-accent/50 hover:text-fg"
               onClick={() => setNewProject(area?.id ?? '')}
             >
-              Sin proyectos activos en esta área. Crear uno →
+              No hi ha projectes actius en aquesta àrea. Crea’n un →
             </button>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
@@ -98,7 +98,7 @@ export default function Proyectos() {
         <section className="mt-10">
           <button className="btn-ghost -ml-3" onClick={() => setShowArchived(!showArchived)}>
             <ChevronRight size={15} className={cx('transition', showArchived && 'rotate-90')} />
-            <Archive size={14} /> Archivados ({archivados.length})
+            <Archive size={14} /> Arxivats ({archivados.length})
           </button>
           {showArchived && (
             <div className="mt-2 grid gap-3 opacity-70 sm:grid-cols-2">
@@ -132,7 +132,7 @@ function ProjectCard({ p }: { p: Proyecto }) {
   }, [tareas, notas, p.id])
   const pct = stats.total ? (stats.done / stats.total) * 100 : 0
   return (
-    <Link to={`/proyectos/${p.id}`} className="card group block p-4 transition hover:border-accent/40 hover:shadow-sm">
+    <Link to={`/projectes/${p.id}`} className="card group block p-4 transition hover:border-accent/40 hover:shadow-sm">
       <div className="flex items-start gap-3">
         <span className="text-2xl leading-none">{p.icono ?? '📋'}</span>
         <div className="min-w-0 flex-1">
@@ -145,14 +145,14 @@ function ProjectCard({ p }: { p: Proyecto }) {
       </div>
       <div className="mt-2 flex items-center gap-3 text-[11px] text-muted">
         <span className="tabular-nums">
-          {stats.done}/{stats.total} tareas
+          {stats.done}/{stats.total} tasques
         </span>
-        {stats.notes > 0 && <span>{stats.notes} notas</span>}
-        {stats.overdue > 0 && <span className="text-danger">{stats.overdue} atrasadas</span>}
+        {stats.notes > 0 && <span>{stats.notes} notes</span>}
+        {stats.overdue > 0 && <span className="text-danger">{stats.overdue} endarrerides</span>}
       </div>
       {stats.next && (
         <div className="mt-2 truncate border-t border-line pt-2 text-xs text-muted">
-          <span className="text-faint">Siguiente:</span> {stats.next.titulo}
+          <span className="text-faint">Següent:</span> {stats.next.titulo}
           {stats.next.fecha_limite && <span className="text-faint"> · {relativeLabel(stats.next.fecha_limite)}</span>}
         </div>
       )}

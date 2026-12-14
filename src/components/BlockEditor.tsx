@@ -29,7 +29,7 @@ export function BlockEditor({ bloque, draft, onClose }: { bloque?: Bloque; draft
 
   return (
     <Modal
-      title={bloque ? 'Editar bloque' : 'Reservar tiempo'}
+      title={bloque ? 'Edita el bloc' : 'Reserva temps'}
       onClose={onClose}
       footer={
         <>
@@ -46,10 +46,10 @@ export function BlockEditor({ bloque, draft, onClose }: { bloque?: Bloque; draft
           )}
           <div className="flex-1" />
           <button className="btn-ghost" onClick={onClose}>
-            Cancelar
+            Cancel·la
           </button>
           <button className="btn-primary" onClick={save} disabled={!valid}>
-            Guardar
+            Desa
           </button>
         </>
       }
@@ -62,15 +62,15 @@ export function BlockEditor({ bloque, draft, onClose }: { bloque?: Bloque; draft
       >
         <input
           className="w-full bg-transparent py-1 text-lg font-medium outline-none placeholder:text-faint"
-          placeholder="Título del bloque"
+          placeholder="Títol del bloc"
           value={titulo}
           onChange={(e) => setTitulo(e.target.value)}
         />
-        <Field label="Día">
+        <Field label="Dia">
           <input type="date" className="input" value={fecha} onChange={(e) => setFecha(e.target.value)} />
         </Field>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Empieza">
+          <Field label="Comença">
             <input
               type="time"
               className="input"
@@ -82,11 +82,11 @@ export function BlockEditor({ bloque, draft, onClose }: { bloque?: Bloque; draft
               }}
             />
           </Field>
-          <Field label="Termina">
+          <Field label="Acaba">
             <input type="time" className="input" value={fin} onChange={(e) => setFin(e.target.value)} />
           </Field>
         </div>
-        <Field label="Proyecto">
+        <Field label="Projecte">
           <ProjectSelect value={proyecto} onChange={setProyecto} />
         </Field>
         <button type="submit" hidden />

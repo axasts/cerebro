@@ -9,14 +9,24 @@ export interface Parsed {
   etiquetas: string[]
 }
 
-const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado']
+// Index = Date.getDay() (0 = Sunday). Catalan first, Spanish also accepted.
+const WEEKDAYS: string[][] = [
+  ['diumenge', 'domingo'],
+  ['dilluns', 'lunes'],
+  ['dimarts', 'martes'],
+  ['dimecres', 'miercoles'],
+  ['dijous', 'jueves'],
+  ['divendres', 'viernes'],
+  ['dissabte', 'sabado'],
+]
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 /**
  * Natural-language quick capture:
- *   "Llamar al gestor mañana !alta +Casa #papeles"
- *   → fecha = mañana, prioridad = alta, proyecto = Casa, etiquetas = [papeles]
- * Supports: hoy, mañana, pasado mañana, lunes…domingo, "en 3 días", 25/12, !alta/!baja/!!, +proyecto, #etiqueta
+ *   "Trucar al gestor demà !alta +Casa #papers"
+ *   → data = demà, prioritat = alta, projecte = Casa, etiquetes = [papers]
+ * Supports: avui, demà, demà passat, dilluns…diumenge, "d'aquí a 3 dies", 25/12,
+ * !alta/!baixa/!!, +projecte, #etiqueta (Spanish equivalents also work).
  */
 export function parseCapture(input: string, proyectos: Proyecto[]): Parsed {
   let text = ` ${input} `
@@ -31,21 +41,24 @@ export function parseCapture(input: string, proyectos: Proyecto[]): Parsed {
     if (m && fn(m) !== false) text = text.replace(m[0], ' ')
   }
 
-  take(/\s(!!|!alta|!urgente)(?=\s)/i, () => void (prioridad = 'alta'))
-  take(/\s!baja(?=\s)/i, () => void (prioridad = 'baja'))
+  take(/\s(!!|!alta|!urgent|!urgente)(?=\s)/i, () => void (prioridad = 'alta'))
+  take(/\s!(baixa|baja)(?=\s)/i, () => void (prioridad = 'baja'))
   take(/\s!normal(?=\s)/i, () => void (prioridad = 'normal'))
 
-  take(/\spasado ma(ñ|n)ana(?=\s)/i, () => void (fecha = addDays(t, 2)))
-  if (!fecha) take(/\sma(ñ|n)ana(?=\s)/i, () => void (fecha = addDays(t, 1)))
-  if (!fecha) take(/\shoy(?=\s)/i, () => void (fecha = t))
+  take(/\s(dem[aà] passat|passat dem[aà]|pasado ma[ñn]ana)(?=\s)/i, () => void (fecha = addDays(t, 2)))
+  if (!fecha) take(/\s(dem[aà]|ma[ñn]ana)(?=\s)/i, () => void (fecha = addDays(t, 1)))
+  if (!fecha) take(/\s(avui|hoy)(?=\s)/i, () => void (fecha = t))
   if (!fecha)
-    take(/\sen (\d{1,2}) d[ií]as?(?=\s)/i, (m) => void (fecha = addDays(t, Number(m[1]))))
+    take(/\s(?:d'aqu[ií] a|en) (\d{1,2}) (?:dies|dia|d[ií]as?)(?=\s)/i, (m) => void (fecha = addDays(t, Number(m[1]))))
   if (!fecha)
-    take(/\s(?:el )?(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)(?=\s)/i, (m) => {
-      const target = WEEKDAYS.indexOf(norm(m[1]))
-      const now = new Date().getDay()
-      fecha = addDays(t, ((target - now + 7) % 7) || 7)
-    })
+    take(
+      /\s(?:el |aquest )?(dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)(?=\s)/i,
+      (m) => {
+        const target = WEEKDAYS.findIndex((names) => names.includes(norm(m[1])))
+        const now = new Date().getDay()
+        fecha = addDays(t, ((target - now + 7) % 7) || 7)
+      },
+    )
   if (!fecha)
     take(/\s(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?=\s)/, (m) => {
       const now = new Date()
@@ -68,7 +81,7 @@ export function parseCapture(input: string, proyectos: Proyecto[]): Parsed {
   })
 
   let tag: RegExpMatchArray | null
-  while ((tag = text.match(/\s#([\p{L}\p{N}_-]+)(?=\s)/u))) {
+  while ((tag = text.match(/\s#([\p{L}\p{N}_·-]+)(?=\s)/u))) {
     etiquetas.push(tag[1])
     text = text.replace(tag[0], ' ')
   }

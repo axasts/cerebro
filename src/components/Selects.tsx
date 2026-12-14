@@ -7,7 +7,7 @@ export function ProjectSelect({ value, onChange }: { value: string; onChange: (v
   const sinArea = proyectos.filter((p) => !p.area_id || !areas.some((a) => a.id === p.area_id))
   return (
     <select className="input" value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">Sin proyecto</option>
+      <option value="">Sense projecte</option>
       {areas.map((a) => {
         const ps = proyectos.filter((p) => p.area_id === a.id)
         if (!ps.length) return null
@@ -34,7 +34,7 @@ export function AreaSelect({ value, onChange }: { value: string; onChange: (v: s
   const areas = useStore((s) => s.areas)
   return (
     <select className="input" value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">Sin área</option>
+      <option value="">Sense àrea</option>
       {areas.map((a) => (
         <option key={a.id} value={a.id}>
           {a.icono} {a.nombre}

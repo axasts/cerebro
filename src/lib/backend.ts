@@ -68,7 +68,7 @@ export function localBackend(): Backend {
         r.id === id ? (out = { ...r, ...patch } as never) : r,
       ) as never
       write(db)
-      if (!out) throw new Error('No encontrado')
+      if (!out) throw new Error('No s’ha trobat')
       return out
     },
     async remove(table, id) {

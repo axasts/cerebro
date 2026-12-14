@@ -35,8 +35,8 @@ export default function Hoy() {
         <h1 className="mt-0.5 text-3xl font-semibold tracking-tight">{greeting()}</h1>
         <p className="mt-2 text-sm text-muted">
           {pendingToday === 0
-            ? 'No tienes nada pendiente para hoy.'
-            : `Tienes ${pendingToday} ${pendingToday === 1 ? 'tarea' : 'tareas'} para hoy${agenda.length ? ` y ${agenda.length} ${agenda.length === 1 ? 'bloque' : 'bloques'} en la agenda` : ''}.`}
+            ? 'No tens res pendent per avui.'
+            : `Tens ${pendingToday} ${pendingToday === 1 ? 'tasca' : 'tasques'} per avui${agenda.length ? ` i ${agenda.length} ${agenda.length === 1 ? 'bloc' : 'blocs'} a l’agenda` : ''}.`}
         </p>
       </header>
 
@@ -50,9 +50,9 @@ export default function Hoy() {
           </div>
           <div className="flex-1">
             <div className="text-sm font-medium">
-              {inboxN} {inboxN === 1 ? 'cosa' : 'cosas'} sin procesar en el inbox
+              {inboxN} {inboxN === 1 ? 'cosa' : 'coses'} per processar a l’inbox
             </div>
-            <div className="text-xs text-muted">Decide qué es cada una: tarea, nota o a la basura.</div>
+            <div className="text-xs text-muted">Decideix què és cadascuna: tasca, nota o a la paperera.</div>
           </div>
           <ArrowRight size={16} className="text-faint" />
         </Link>
@@ -61,25 +61,25 @@ export default function Hoy() {
       <div className="grid gap-x-8 lg:grid-cols-[1fr_280px]">
         <div>
           {vencidas.length > 0 && (
-            <Section title="Atrasadas" count={vencidas.length}>
+            <Section title="Endarrerides" count={vencidas.length}>
               <TaskList tareas={vencidas} />
             </Section>
           )}
-          <Section title="Hoy" count={hoy.filter((x) => !x.completada).length}>
+          <Section title="Avui" count={hoy.filter((x) => !x.completada).length}>
             {hoy.length ? (
               <TaskList tareas={hoy} />
             ) : (
               <div className="card">
                 <Empty
                   icon={vencidas.length ? <Coffee size={20} /> : <PartyPopper size={20} />}
-                  title="Nada con fecha de hoy"
-                  hint={<>Pulsa <span className="kbd">N</span> y escribe «… hoy» para añadir algo.</>}
+                  title="No hi ha res amb data d’avui"
+                  hint={<>Prem <span className="kbd">N</span> i escriu «… avui» per afegir-hi alguna cosa.</>}
                 />
               </div>
             )}
           </Section>
           {proximas.length > 0 && (
-            <Section title="Próximos 7 días" count={proximas.length}>
+            <Section title="Pròxims 7 dies" count={proximas.length}>
               <TaskList tareas={proximas} />
             </Section>
           )}
@@ -103,7 +103,7 @@ function Agenda({ bloques }: { bloques: Bloque[] }) {
     <Section
       title="Agenda"
       action={
-        <button className="btn-ghost -my-1 p-1" title="Reservar tiempo" onClick={() => setEditing('new')}>
+        <button className="btn-ghost -my-1 p-1" title="Reserva temps" onClick={() => setEditing('new')}>
           <CalendarPlus size={14} />
         </button>
       }
@@ -111,7 +111,7 @@ function Agenda({ bloques }: { bloques: Bloque[] }) {
       <div className="card p-2">
         {bloques.length === 0 ? (
           <p className="px-2 py-3 text-xs text-muted">
-            Sin bloques. <Link to="/calendario" className="text-accent">Planifica tu día →</Link>
+            Sense blocs. <Link to="/calendari" className="text-accent">Planifica el dia →</Link>
           </p>
         ) : (
           bloques.map((b) => {
@@ -133,7 +133,7 @@ function Agenda({ bloques }: { bloques: Bloque[] }) {
                   <div className="text-[11px] text-muted tabular-nums">
                     {b.hora_inicio.slice(0, 5)}–{b.hora_fin.slice(0, 5)}
                     {p && ` · ${p.nombre}`}
-                    {live && <span className="ml-1 font-medium text-accent">· ahora</span>}
+                    {live && <span className="ml-1 font-medium text-accent">· ara</span>}
                   </div>
                 </div>
               </button>
@@ -166,10 +166,10 @@ function ProjectsProgress() {
     .slice(0, 5)
   if (!rows.length) return null
   return (
-    <Section title="En marcha" action={<Link to="/proyectos" className="text-[11px] text-muted hover:text-fg">Ver todos</Link>}>
+    <Section title="En marxa" action={<Link to="/projectes" className="text-[11px] text-muted hover:text-fg">Mostra’ls tots</Link>}>
       <div className="card divide-y divide-line">
         {rows.map(({ p, total, done, next }) => (
-          <Link key={p.id} to={`/proyectos/${p.id}`} className="block px-3 py-2.5 transition hover:bg-surface-2">
+          <Link key={p.id} to={`/projectes/${p.id}`} className="block px-3 py-2.5 transition hover:bg-surface-2">
             <div className="flex items-center gap-2 text-sm">
               <span>{p.icono}</span>
               <span className="flex-1 truncate">{p.nombre}</span>
@@ -182,7 +182,7 @@ function ProjectsProgress() {
             </div>
             {next && (
               <div className="mt-1 truncate text-[11px] text-muted">
-                Siguiente: {next.titulo} · {relativeLabel(next.fecha_limite!)}
+                Següent: {next.titulo} · {relativeLabel(next.fecha_limite!)}
               </div>
             )}
           </Link>

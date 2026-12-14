@@ -71,8 +71,8 @@ export default function Notas() {
   return (
     <div>
       <PageHeader
-        title="Notas"
-        subtitle="Tu biblioteca de conocimiento"
+        title="Notes"
+        subtitle="La teva biblioteca de coneixement"
         actions={
           <button className="btn-primary" onClick={() => setOpen('new')}>
             <Plus size={15} /> Nota
@@ -82,7 +82,7 @@ export default function Notas() {
       <div className="mb-3 flex flex-wrap gap-2">
         <div className="relative min-w-48 flex-1">
           <Search size={14} className="absolute top-1/2 left-3 -translate-y-1/2 text-faint" />
-          <input className="input pl-8" placeholder="Buscar en títulos y contenido…" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="input pl-8" placeholder="Cerca en títols i contingut…" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <div className="w-full sm:w-48">
           <AreaSelect value={area} onChange={setArea} />
@@ -103,7 +103,7 @@ export default function Notas() {
       )}
       {list.length === 0 ? (
         <div className="card">
-          <Empty icon={<StickyNote size={20} />} title={notas.length ? 'Ninguna nota coincide' : 'Aún no hay notas'} hint="Ideas, referencias, aprendizajes… todo lo que quieras recordar." />
+          <Empty icon={<StickyNote size={20} />} title={notas.length ? 'Cap nota no coincideix' : 'Encara no hi ha notes'} hint="Idees, referències, aprenentatges… tot el que vulguis recordar." />
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

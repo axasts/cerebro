@@ -44,7 +44,7 @@ export function Modal({
         {title && (
           <div className="flex items-center justify-between px-5 pt-4 pb-2">
             <h3 className="text-[15px] font-semibold">{title}</h3>
-            <button className="btn-ghost -mr-2 p-1.5" onClick={onClose} aria-label="Cerrar">
+            <button className="btn-ghost -mr-2 p-1.5" onClick={onClose} aria-label="Tanca">
               <X size={16} />
             </button>
           </div>
@@ -96,8 +96,10 @@ export function Segmented<T extends string>({
 const PRIO: Record<Prioridad, { label: string; cls: string }> = {
   alta: { label: 'Alta', cls: 'bg-danger/12 text-danger' },
   normal: { label: 'Normal', cls: 'bg-accent-soft text-accent' },
-  baja: { label: 'Baja', cls: 'bg-ok/12 text-ok' },
+  baja: { label: 'Baixa', cls: 'bg-ok/12 text-ok' },
 }
+
+export const prioLabel = (p: Prioridad) => PRIO[p].label
 
 export function PrioChip({ p }: { p: Prioridad }) {
   if (p === 'normal') return null

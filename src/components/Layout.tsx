@@ -9,12 +9,12 @@ import { toggleTheme } from '../lib/theme'
 import { today } from '../lib/date'
 
 const NAV = [
-  { to: '/', label: 'Hoy', icon: Sun, key: 'h' },
+  { to: '/', label: 'Avui', icon: Sun, key: 'a' },
   { to: '/inbox', label: 'Inbox', icon: Inbox, key: 'i' },
-  { to: '/tareas', label: 'Tareas', icon: CheckSquare, key: 't' },
-  { to: '/proyectos', label: 'Proyectos', icon: Layers, key: 'p' },
-  { to: '/notas', label: 'Notas', icon: StickyNote, key: 'n' },
-  { to: '/calendario', label: 'Calendario', icon: CalendarDays, key: 'c' },
+  { to: '/tasques', label: 'Tasques', icon: CheckSquare, key: 't' },
+  { to: '/projectes', label: 'Projectes', icon: Layers, key: 'p' },
+  { to: '/notes', label: 'Notes', icon: StickyNote, key: 'n' },
+  { to: '/calendari', label: 'Calendari', icon: CalendarDays, key: 'c' },
 ]
 
 function useShortcuts() {
@@ -61,7 +61,7 @@ function Badge({ n, tone }: { n: number; tone?: 'danger' }) {
 
 export function Layout({ onLogout }: { onLogout: () => void }) {
   useShortcuts()
-  const wide = useLocation().pathname.startsWith('/calendario')
+  const wide = useLocation().pathname.startsWith('/calendari')
   const { captureOpen, paletteOpen, setCapture, setPalette, toasts, dismiss, email, backend } = useStore()
   const inboxN = useStore((s) => s.inbox.filter((i) => !i.procesado).length)
   const overdue = useStore((s) => s.tareas.filter((t) => !t.completada && t.fecha_limite && t.fecha_limite <= today()).length)
@@ -79,10 +79,10 @@ export function Layout({ onLogout }: { onLogout: () => void }) {
           <span className="text-[15px] font-semibold tracking-tight">Cerebro</span>
         </div>
         <button className="btn-primary mb-2 w-full justify-start" onClick={() => setCapture(true)}>
-          <Plus size={16} /> Capturar <span className="kbd ml-auto border-white/20 bg-white/15 text-current">N</span>
+          <Plus size={16} /> Captura <span className="kbd ml-auto border-white/20 bg-white/15 text-current">N</span>
         </button>
         <button className="btn-outline mb-4 w-full justify-start text-muted" onClick={() => setPalette(true)}>
-          <Command size={15} /> Buscar… <span className="kbd ml-auto">⌘K</span>
+          <Command size={15} /> Cerca… <span className="kbd ml-auto">⌘K</span>
         </button>
         <nav className="flex flex-col gap-0.5">
           {NAV.map(({ to, label, icon: Icon }) => (
@@ -109,7 +109,7 @@ export function Layout({ onLogout }: { onLogout: () => void }) {
         </nav>
         <div className="mt-auto space-y-1 border-t border-line pt-3">
           <div className="truncate px-2.5 text-[11px] text-faint">
-            {backend?.kind === 'local' ? 'Modo local · datos en este navegador' : email}
+            {backend?.kind === 'local' ? 'Mode local · dades en aquest navegador' : email}
           </div>
           <div className="flex gap-1">
             <button className="btn-ghost flex-1 justify-start text-xs" onClick={toggleTheme}>
@@ -117,7 +117,7 @@ export function Layout({ onLogout }: { onLogout: () => void }) {
               <Sun size={14} className="hidden dark:block" /> Tema
             </button>
             <button className="btn-ghost flex-1 justify-start text-xs" onClick={onLogout}>
-              <LogOut size={14} /> Salir
+              <LogOut size={14} /> Surt
             </button>
           </div>
         </div>
@@ -155,7 +155,7 @@ export function Layout({ onLogout }: { onLogout: () => void }) {
         </div>
       </nav>
       <button
-        aria-label="Capturar"
+        aria-label="Captura"
         onClick={() => setCapture(true)}
         className="fixed right-4 bottom-20 z-40 grid size-14 cursor-pointer place-items-center rounded-full bg-accent text-accent-fg shadow-lg shadow-accent/30 transition active:scale-95 md:hidden"
       >

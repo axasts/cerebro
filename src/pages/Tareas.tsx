@@ -4,7 +4,7 @@ import { recentlyDone, useStore } from '../store/store'
 import { useActiveProjects } from '../store/hooks'
 import { TaskList, sortTasks } from '../components/TaskRow'
 import { ProjectSelect } from '../components/Selects'
-import { Empty, PageHeader, Section, Segmented } from '../components/ui'
+import { Empty, PageHeader, Section, Segmented, prioLabel } from '../components/ui'
 import { parseCapture } from '../lib/parse'
 import { addDays, relativeLabel, startOfWeek, today } from '../lib/date'
 import type { Prioridad, Tarea } from '../lib/types'
@@ -33,18 +33,18 @@ export default function Tareas() {
   }, [tareas, view, q, proyecto, prio])
 
   const groups = useMemo(() => {
-    if (view === 'hechas') return [{ title: 'Completadas', items: filtered.slice().reverse() }]
+    if (view === 'hechas') return [{ title: 'Completades', items: filtered.slice().reverse() }]
     const t = today()
     const endWeek = addDays(startOfWeek(t), 6)
-    const g: Record<string, Tarea[]> = { Atrasadas: [], Hoy: [], Mañana: [], 'Esta semana': [], 'Más adelante': [], 'Sin fecha': [] }
+    const g: Record<string, Tarea[]> = { Endarrerides: [], Avui: [], Demà: [], 'Aquesta setmana': [], 'Més endavant': [], 'Sense data': [] }
     for (const x of filtered) {
       const f = x.fecha_limite
-      if (!f) g['Sin fecha'].push(x)
-      else if (f < t) g.Atrasadas.push(x)
-      else if (f === t) g.Hoy.push(x)
-      else if (f === addDays(t, 1)) g['Mañana'].push(x)
-      else if (f <= endWeek) g['Esta semana'].push(x)
-      else g['Más adelante'].push(x)
+      if (!f) g['Sense data'].push(x)
+      else if (f < t) g.Endarrerides.push(x)
+      else if (f === t) g.Avui.push(x)
+      else if (f === addDays(t, 1)) g['Demà'].push(x)
+      else if (f <= endWeek) g['Aquesta setmana'].push(x)
+      else g['Més endavant'].push(x)
     }
     return Object.entries(g).filter(([, v]) => v.length).map(([title, items]) => ({ title, items }))
   }, [filtered, view])
@@ -68,15 +68,15 @@ export default function Tareas() {
   return (
     <div>
       <PageHeader
-        title="Tareas"
-        subtitle={`${pending} pendientes`}
+        title="Tasques"
+        subtitle={`${pending} pendents`}
         actions={
           <Segmented
             value={view}
             onChange={setView}
             options={[
-              { value: 'pendientes', label: 'Pendientes' },
-              { value: 'hechas', label: 'Hechas' },
+              { value: 'pendientes', label: 'Pendents' },
+              { value: 'hechas', label: 'Fetes' },
             ]}
           />
         }
@@ -85,7 +85,7 @@ export default function Tareas() {
       <form onSubmit={add} className="mb-3">
         <input
           className="input h-11 text-[15px]"
-          placeholder="Nueva tarea… (ej: «Enviar factura viernes !alta +web»)"
+          placeholder="Nova tasca… (p. ex.: «Enviar factura divendres !alta +web»)"
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
@@ -93,7 +93,7 @@ export default function Tareas() {
           <p className="mt-1.5 px-1 text-[11px] text-muted">
             → <b className="font-medium text-fg">{parsed.titulo}</b>
             {parsed.fecha && ` · ${relativeLabel(parsed.fecha)}`}
-            {parsed.prioridad && ` · ${parsed.prioridad}`}
+            {parsed.prioridad && ` · ${prioLabel(parsed.prioridad)}`}
             {parsed.proyecto && ` · ${parsed.proyecto.nombre}`}
           </p>
         )}
@@ -102,16 +102,16 @@ export default function Tareas() {
       <div className="mb-6 flex flex-wrap gap-2">
         <div className="relative min-w-40 flex-1">
           <Search size={14} className="absolute top-1/2 left-3 -translate-y-1/2 text-faint" />
-          <input className="input pl-8" placeholder="Filtrar…" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="input pl-8" placeholder="Filtra…" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <div className="w-full sm:w-52">
           <ProjectSelect value={proyecto} onChange={setProyecto} />
         </div>
         <select className="input w-auto" value={prio} onChange={(e) => setPrio(e.target.value as Prioridad | '')}>
-          <option value="">Toda prioridad</option>
+          <option value="">Qualsevol prioritat</option>
           <option value="alta">Alta</option>
           <option value="normal">Normal</option>
-          <option value="baja">Baja</option>
+          <option value="baja">Baixa</option>
         </select>
       </div>
 
@@ -119,8 +119,8 @@ export default function Tareas() {
         <div className="card">
           <Empty
             icon={<CheckSquare size={20} />}
-            title={view === 'hechas' ? 'Aún no has completado nada' : 'No hay tareas pendientes'}
-            hint={q || proyecto || prio ? 'Prueba a quitar los filtros.' : undefined}
+            title={view === 'hechas' ? 'Encara no has completat res' : 'No hi ha tasques pendents'}
+            hint={q || proyecto || prio ? 'Prova de treure els filtres.' : undefined}
           />
         </div>
       ) : (

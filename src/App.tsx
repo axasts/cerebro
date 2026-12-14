@@ -62,10 +62,10 @@ export default function App() {
     return (
       <div className="grid h-full place-items-center p-6 text-center">
         <div>
-          <p className="font-medium">No se han podido cargar los datos</p>
+          <p className="font-medium">No s’han pogut carregar les dades</p>
           <p className="mt-1 text-sm text-muted">{error}</p>
           <button className="btn-outline mt-4" onClick={logout}>
-            Volver
+            Torna
           </button>
         </div>
       </div>
@@ -77,11 +77,11 @@ export default function App() {
       <Route element={<Layout onLogout={logout} />}>
         <Route index element={<Hoy />} />
         <Route path="inbox" element={<InboxPage />} />
-        <Route path="tareas" element={<Tareas />} />
-        <Route path="proyectos" element={<Proyectos />} />
-        <Route path="proyectos/:id" element={<ProyectoPage />} />
-        <Route path="notas" element={<Notas />} />
-        <Route path="calendario" element={<Calendario />} />
+        <Route path="tasques" element={<Tareas />} />
+        <Route path="projectes" element={<Proyectos />} />
+        <Route path="projectes/:id" element={<ProyectoPage />} />
+        <Route path="notes" element={<Notas />} />
+        <Route path="calendari" element={<Calendario />} />
         <Route path="*" element={<Hoy />} />
       </Route>
     </Routes>

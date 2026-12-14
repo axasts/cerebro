@@ -39,32 +39,32 @@ export function CommandPalette() {
     const nq = norm(q.trim())
     const match = (s: string) => !nq || norm(s).includes(nq)
     const actions: Item[] = [
-      { id: 'a-new', group: 'Acciones', label: 'Capturar algo nuevo', hint: 'N', icon: <Plus size={15} />, run: () => setCapture(true) },
-      { id: 'a-theme', group: 'Acciones', label: 'Cambiar tema claro/oscuro', icon: document.documentElement.classList.contains('dark') ? <Sun size={15} /> : <Moon size={15} />, run: () => { toggleTheme(); close() } },
-      { id: 'n-hoy', group: 'Ir a', label: 'Hoy', hint: 'G H', icon: <Sun size={15} />, run: go('/') },
-      { id: 'n-inbox', group: 'Ir a', label: 'Inbox', hint: 'G I', icon: <Inbox size={15} />, run: go('/inbox') },
-      { id: 'n-tareas', group: 'Ir a', label: 'Tareas', hint: 'G T', icon: <CheckSquare size={15} />, run: go('/tareas') },
-      { id: 'n-proy', group: 'Ir a', label: 'Proyectos y áreas', hint: 'G P', icon: <Layers size={15} />, run: go('/proyectos') },
-      { id: 'n-notas', group: 'Ir a', label: 'Notas', hint: 'G N', icon: <StickyNote size={15} />, run: go('/notas') },
-      { id: 'n-cal', group: 'Ir a', label: 'Calendario', hint: 'G C', icon: <CalendarDays size={15} />, run: go('/calendario') },
+      { id: 'a-new', group: 'Accions', label: 'Captura alguna cosa nova', hint: 'N', icon: <Plus size={15} />, run: () => setCapture(true) },
+      { id: 'a-theme', group: 'Accions', label: 'Canvia el tema clar/fosc', icon: document.documentElement.classList.contains('dark') ? <Sun size={15} /> : <Moon size={15} />, run: () => { toggleTheme(); close() } },
+      { id: 'n-hoy', group: 'Ves a', label: 'Avui', hint: 'G A', icon: <Sun size={15} />, run: go('/') },
+      { id: 'n-inbox', group: 'Ves a', label: 'Inbox', hint: 'G I', icon: <Inbox size={15} />, run: go('/inbox') },
+      { id: 'n-tareas', group: 'Ves a', label: 'Tasques', hint: 'G T', icon: <CheckSquare size={15} />, run: go('/tasques') },
+      { id: 'n-proy', group: 'Ves a', label: 'Projectes i àrees', hint: 'G P', icon: <Layers size={15} />, run: go('/projectes') },
+      { id: 'n-notas', group: 'Ves a', label: 'Notes', hint: 'G N', icon: <StickyNote size={15} />, run: go('/notes') },
+      { id: 'n-cal', group: 'Ves a', label: 'Calendari', hint: 'G C', icon: <CalendarDays size={15} />, run: go('/calendari') },
     ].filter((i) => match(i.label))
     if (!nq) return actions
     const lim = <T,>(xs: T[]) => xs.slice(0, 6)
     return [
       ...actions,
       ...lim(proyectos.filter((p) => match(p.nombre))).map((p) => ({
-        id: p.id, group: 'Proyectos', label: `${p.icono ?? ''} ${p.nombre}`, hint: p.estado === 'cerrado' ? 'archivado' : undefined,
-        icon: <FolderKanban size={15} />, run: go(`/proyectos/${p.id}`),
+        id: p.id, group: 'Projectes', label: `${p.icono ?? ''} ${p.nombre}`, hint: p.estado === 'cerrado' ? 'arxivat' : undefined,
+        icon: <FolderKanban size={15} />, run: go(`/projectes/${p.id}`),
       })),
       ...lim(areas.filter((a) => match(a.nombre))).map((a) => ({
-        id: a.id, group: 'Áreas', label: `${a.icono ?? ''} ${a.nombre}`, icon: <Layers size={15} />, run: go(`/proyectos?area=${a.id}`),
+        id: a.id, group: 'Àrees', label: `${a.icono ?? ''} ${a.nombre}`, icon: <Layers size={15} />, run: go(`/projectes?area=${a.id}`),
       })),
       ...lim(tareas.filter((t) => match(t.titulo) || match(t.descripcion ?? ''))).map((t) => ({
-        id: t.id, group: 'Tareas', label: t.titulo, hint: t.completada ? 'hecha' : undefined,
+        id: t.id, group: 'Tasques', label: t.titulo, hint: t.completada ? 'feta' : undefined,
         icon: <CheckSquare size={15} />, run: () => setTask(t),
       })),
       ...lim(notas.filter((n) => match(n.titulo) || match(n.contenido ?? '') || (n.etiquetas ?? []).some(match))).map((n) => ({
-        id: n.id, group: 'Notas', label: n.titulo, icon: <FileText size={15} />, run: () => setNote(n),
+        id: n.id, group: 'Notes', label: n.titulo, icon: <FileText size={15} />, run: () => setNote(n),
       })),
     ]
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -90,7 +90,7 @@ export function CommandPalette() {
           <input
             autoFocus
             className="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint"
-            placeholder="Busca tareas, notas, proyectos… o escribe un comando"
+            placeholder="Cerca tasques, notes, projectes… o escriu una ordre"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
@@ -103,7 +103,7 @@ export function CommandPalette() {
           <span className="kbd">Esc</span>
         </div>
         <div ref={listRef} className="max-h-[55vh] overflow-y-auto p-2">
-          {items.length === 0 && <p className="px-3 py-8 text-center text-sm text-muted">Nada encontrado para «{q}»</p>}
+          {items.length === 0 && <p className="px-3 py-8 text-center text-sm text-muted">No s’ha trobat res per a «{q}»</p>}
           {items.map((it, i) => {
             const header = it.group !== lastGroup ? (lastGroup = it.group) : null
             return (

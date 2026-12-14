@@ -38,7 +38,7 @@ export default function ProyectoPage() {
   if (!p)
     return (
       <div className="card">
-        <Empty icon={<FileText size={20} />} title="Proyecto no encontrado" hint={<Link className="text-accent" to="/proyectos">Volver a proyectos</Link>} />
+        <Empty icon={<FileText size={20} />} title="No s’ha trobat el projecte" hint={<Link className="text-accent" to="/projectes">Torna als projectes</Link>} />
       </div>
     )
 
@@ -63,15 +63,15 @@ export default function ProyectoPage() {
 
   return (
     <div>
-      <Link to={a ? `/proyectos?area=${a.id}` : '/proyectos'} className="mb-4 inline-flex items-center gap-1 text-xs text-muted hover:text-fg">
-        <ArrowLeft size={13} /> {a ? `${a.icono} ${a.nombre}` : 'Proyectos'}
+      <Link to={a ? `/projectes?area=${a.id}` : '/projectes'} className="mb-4 inline-flex items-center gap-1 text-xs text-muted hover:text-fg">
+        <ArrowLeft size={13} /> {a ? `${a.icono} ${a.nombre}` : 'Projectes'}
       </Link>
       <header className="mb-6 flex flex-wrap items-start gap-4">
         <span className="text-4xl leading-none">{p.icono ?? '📋'}</span>
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-semibold tracking-tight">
             {p.nombre}
-            {archived && <span className="chip ml-2 bg-surface-2 align-middle text-muted">Archivado</span>}
+            {archived && <span className="chip ml-2 bg-surface-2 align-middle text-muted">Arxivat</span>}
           </h1>
           {p.descripcion && <p className="mt-1 text-sm text-muted">{p.descripcion}</p>}
           <div className="mt-3 flex items-center gap-3">
@@ -82,23 +82,23 @@ export default function ProyectoPage() {
           </div>
         </div>
         <div className="flex gap-1">
-          <button className="btn-ghost p-2" title="Editar" onClick={() => setEditing(true)}>
+          <button className="btn-ghost p-2" title="Edita" onClick={() => setEditing(true)}>
             <Pencil size={15} />
           </button>
           <button
             className="btn-ghost p-2"
-            title={archived ? 'Reabrir' : 'Archivar (proyecto terminado)'}
+            title={archived ? 'Reobre' : 'Arxiva (projecte acabat)'}
             onClick={() => update('proyectos', p.id, { estado: archived ? 'activo' : 'cerrado' })}
           >
             {archived ? <ArchiveRestore size={15} /> : <Archive size={15} />}
           </button>
           <button
             className="btn-ghost p-2 hover:text-danger"
-            title="Eliminar"
+            title="Elimina"
             onClick={() => {
-              if (confirm(`¿Eliminar «${p.nombre}»?`)) {
+              if (confirm(`Vols eliminar «${p.nombre}»?`)) {
                 void remove('proyectos', p.id, p.nombre)
-                navigate('/proyectos')
+                navigate('/projectes')
               }
             }}
           >
@@ -109,19 +109,19 @@ export default function ProyectoPage() {
 
       <div className="grid gap-x-8 lg:grid-cols-[1fr_260px]">
         <div>
-          <Section title="Tareas" count={open.filter((t) => !t.completada).length}>
+          <Section title="Tasques" count={open.filter((t) => !t.completada).length}>
             <form onSubmit={addTask} className="mb-2">
-              <input className="input" placeholder="Añadir tarea… (admite «mañana», «!alta»)" value={text} onChange={(e) => setText(e.target.value)} />
+              <input className="input" placeholder="Afegeix una tasca… (admet «demà», «!alta»)" value={text} onChange={(e) => setText(e.target.value)} />
             </form>
             {open.length > 0 ? (
               <TaskList tareas={open} hideProject />
             ) : (
-              <p className="px-1 py-2 text-xs text-muted">No hay tareas pendientes. ¿Siguiente paso?</p>
+              <p className="px-1 py-2 text-xs text-muted">No hi ha tasques pendents. Quin és el següent pas?</p>
             )}
             {done.length > 0 && (
               <>
                 <button className="btn-ghost mt-2 px-2 py-1 text-xs" onClick={() => setShowDone(!showDone)}>
-                  {showDone ? 'Ocultar' : 'Mostrar'} {done.length} completadas
+                  {showDone ? 'Amaga' : 'Mostra'} {done.length} completades
                 </button>
                 {showDone && <TaskList tareas={done} hideProject />}
               </>
@@ -130,10 +130,10 @@ export default function ProyectoPage() {
         </div>
         <aside>
           {upcoming.length > 0 && (
-            <Section title="Tiempo reservado">
+            <Section title="Temps reservat">
               <div className="card divide-y divide-line">
                 {upcoming.map((b) => (
-                  <Link key={b.id} to="/calendario" className="flex items-center gap-2 px-3 py-2 text-xs hover:bg-surface-2">
+                  <Link key={b.id} to="/calendari" className="flex items-center gap-2 px-3 py-2 text-xs hover:bg-surface-2">
                     <CalendarDays size={13} className="text-faint" />
                     <span className="flex-1 truncate">{b.titulo}</span>
                     <span className="text-muted tabular-nums">
@@ -145,10 +145,10 @@ export default function ProyectoPage() {
             </Section>
           )}
           <Section
-            title="Notas"
+            title="Notes"
             count={ns.length}
             action={
-              <button className="btn-ghost -my-1 p-1" onClick={() => setNote('new')} title="Nueva nota">
+              <button className="btn-ghost -my-1 p-1" onClick={() => setNote('new')} title="Nova nota">
                 <Plus size={14} />
               </button>
             }
@@ -157,7 +157,7 @@ export default function ProyectoPage() {
               {ns.map((n) => (
                 <NoteCard key={n.id} n={n} onOpen={() => setNote(n)} compact />
               ))}
-              {ns.length === 0 && <p className="px-1 text-xs text-muted">Sin notas todavía.</p>}
+              {ns.length === 0 && <p className="px-1 text-xs text-muted">Encara no hi ha notes.</p>}
             </div>
           </Section>
         </aside>

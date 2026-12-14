@@ -23,7 +23,7 @@ function EmojiPick({ value, onChange }: { value: string; onChange: (v: string) =
       <input
         className="input h-8 w-14 px-2 text-center"
         value={EMOJIS.includes(value) ? '' : value}
-        placeholder="otro"
+        placeholder="altre"
         onChange={(e) => onChange([...e.target.value].slice(-1).join('') || '📁')}
       />
     </div>
@@ -42,7 +42,7 @@ export function AreaEditor({ area, onClose }: { area?: Area; onClose: () => void
   }
   return (
     <Modal
-      title={area ? 'Editar área' : 'Nueva área'}
+      title={area ? 'Edita l’àrea' : 'Nova àrea'}
       onClose={onClose}
       footer={
         <>
@@ -50,7 +50,7 @@ export function AreaEditor({ area, onClose }: { area?: Area; onClose: () => void
             <button
               className="btn-ghost text-danger"
               onClick={() => {
-                if (confirm(`¿Eliminar el área «${area.nombre}»? Sus proyectos quedarán sin área.`)) {
+                if (confirm(`Vols eliminar l’àrea «${area.nombre}»? Els seus projectes es quedaran sense àrea.`)) {
                   void remove('areas', area.id, area.nombre)
                   onClose()
                 }
@@ -60,15 +60,15 @@ export function AreaEditor({ area, onClose }: { area?: Area; onClose: () => void
             </button>
           )}
           <div className="flex-1" />
-          <button className="btn-ghost" onClick={onClose}>Cancelar</button>
-          <button className="btn-primary" onClick={save} disabled={!nombre.trim()}>Guardar</button>
+          <button className="btn-ghost" onClick={onClose}>Cancel·la</button>
+          <button className="btn-primary" onClick={save} disabled={!nombre.trim()}>Desa</button>
         </>
       }
     >
-      <p className="mb-2 text-xs text-muted">Un área es una responsabilidad continua, sin fecha de fin: Salud, Trabajo, Casa…</p>
+      <p className="mb-2 text-xs text-muted">Una àrea és una responsabilitat contínua, sense data de fi: Salut, Feina, Casa…</p>
       <form onSubmit={(e) => { e.preventDefault(); save() }}>
-        <input className="input" placeholder="Nombre del área" value={nombre} onChange={(e) => setNombre(e.target.value)} />
-        <Field label="Icono"><EmojiPick value={icono} onChange={setIcono} /></Field>
+        <input className="input" placeholder="Nom de l’àrea" value={nombre} onChange={(e) => setNombre(e.target.value)} />
+        <Field label="Icona"><EmojiPick value={icono} onChange={setIcono} /></Field>
       </form>
     </Modal>
   )
@@ -89,24 +89,24 @@ export function ProjectEditor({ proyecto, areaId, onClose }: { proyecto?: Proyec
   }
   return (
     <Modal
-      title={proyecto ? 'Editar proyecto' : 'Nuevo proyecto'}
+      title={proyecto ? 'Edita el projecte' : 'Nou projecte'}
       onClose={onClose}
       footer={
         <>
           <div className="flex-1" />
-          <button className="btn-ghost" onClick={onClose}>Cancelar</button>
-          <button className="btn-primary" onClick={save} disabled={!nombre.trim()}>Guardar</button>
+          <button className="btn-ghost" onClick={onClose}>Cancel·la</button>
+          <button className="btn-primary" onClick={save} disabled={!nombre.trim()}>Desa</button>
         </>
       }
     >
-      <p className="mb-2 text-xs text-muted">Un proyecto tiene un objetivo claro y un final. Cuando termines, archívalo.</p>
+      <p className="mb-2 text-xs text-muted">Un projecte té un objectiu clar i un final. Quan l’acabis, arxiva’l.</p>
       <form onSubmit={(e) => { e.preventDefault(); save() }}>
-        <input className="input" placeholder="Nombre del proyecto" value={nombre} onChange={(e) => setNombre(e.target.value)} />
-        <Field label="Objetivo / descripción">
-          <textarea className="input min-h-16" value={descripcion} onChange={(e) => setDescripcion(e.target.value)} placeholder="¿Cómo sabrás que está terminado?" />
+        <input className="input" placeholder="Nom del projecte" value={nombre} onChange={(e) => setNombre(e.target.value)} />
+        <Field label="Objectiu / descripció">
+          <textarea className="input min-h-16" value={descripcion} onChange={(e) => setDescripcion(e.target.value)} placeholder="Com sabràs que està acabat?" />
         </Field>
-        <Field label="Área"><AreaSelect value={area} onChange={setArea} /></Field>
-        <Field label="Icono"><EmojiPick value={icono} onChange={setIcono} /></Field>
+        <Field label="Àrea"><AreaSelect value={area} onChange={setArea} /></Field>
+        <Field label="Icona"><EmojiPick value={icono} onChange={setIcono} /></Field>
       </form>
     </Modal>
   )

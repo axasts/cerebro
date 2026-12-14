@@ -41,7 +41,7 @@ export default function InboxPage() {
 
   return (
     <div>
-      <PageHeader title="Inbox" subtitle="Todo lo que capturas llega aquí. Vacíalo a menudo." />
+      <PageHeader title="Inbox" subtitle="Tot el que captures arriba aquí. Buida’l sovint." />
       <form
         className="mb-6"
         onSubmit={(e) => {
@@ -51,12 +51,12 @@ export default function InboxPage() {
           setText('')
         }}
       >
-        <input className="input h-11 text-[15px]" placeholder="Apunta algo y pulsa Enter…" value={text} onChange={(e) => setText(e.target.value)} />
+        <input className="input h-11 text-[15px]" placeholder="Apunta alguna cosa i prem Enter…" value={text} onChange={(e) => setText(e.target.value)} />
       </form>
 
       {items.length === 0 ? (
         <div className="card">
-          <Empty icon={<InboxIcon size={20} />} title="Inbox vacío" hint="Mente despejada. Todo está en su sitio." />
+          <Empty icon={<InboxIcon size={20} />} title="Inbox buit" hint="Ment clara. Tot és al seu lloc." />
         </div>
       ) : (
         <>
@@ -73,16 +73,16 @@ export default function InboxPage() {
                   {item.creado_at && <div className="mt-1 text-[11px] text-faint">{relativeLabel(item.creado_at.slice(0, 10))}</div>}
                 </div>
                 <div className={cx('flex shrink-0 gap-0.5 transition', i === sel ? 'opacity-100' : 'opacity-100 sm:opacity-0 sm:group-hover:opacity-100')}>
-                  <Action label="Convertir en tarea" k="T" onClick={() => setProcessing({ item, as: 'tarea' })}>
+                  <Action label="Converteix en tasca" k="T" onClick={() => setProcessing({ item, as: 'tarea' })}>
                     <CheckSquare size={15} />
                   </Action>
-                  <Action label="Convertir en nota" k="O" onClick={() => setProcessing({ item, as: 'nota' })}>
+                  <Action label="Converteix en nota" k="O" onClick={() => setProcessing({ item, as: 'nota' })}>
                     <StickyNote size={15} />
                   </Action>
-                  <Action label="Hecho / archivar" k="E" onClick={() => done(item)}>
+                  <Action label="Fet / arxiva" k="E" onClick={() => done(item)}>
                     <Archive size={15} />
                   </Action>
-                  <Action label="Eliminar" k="X" danger onClick={() => remove('inbox', item.id, item.contenido)}>
+                  <Action label="Elimina" k="X" danger onClick={() => remove('inbox', item.id, item.contenido)}>
                     <Trash2 size={15} />
                   </Action>
                 </div>
@@ -90,8 +90,8 @@ export default function InboxPage() {
             ))}
           </div>
           <p className="mt-3 hidden text-center text-[11px] text-faint sm:block">
-            <span className="kbd">↑</span> <span className="kbd">↓</span> moverse · <span className="kbd">T</span> tarea ·{' '}
-            <span className="kbd">O</span> nota · <span className="kbd">E</span> archivar · <span className="kbd">X</span> eliminar
+            <span className="kbd">↑</span> <span className="kbd">↓</span> moure’s · <span className="kbd">T</span> tasca ·{' '}
+            <span className="kbd">O</span> nota · <span className="kbd">E</span> arxivar · <span className="kbd">X</span> eliminar
           </p>
         </>
       )}
